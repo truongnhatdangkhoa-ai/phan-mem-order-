@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+TestResults/
+.vs/
+*.user

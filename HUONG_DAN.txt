@@ -1,0 +1,43 @@
+PHẦN MỀM QUẢN LÝ QUÁN CÀ PHÊ / QUÁN ĂN – HƯỚNG DẪN NHANH
+=======================================================
+
+1. CHẠY PHẦN MỀM
+   - Chép thư mục QuanLyQuan vào máy tính quầy (Windows 10/11, 64-bit). Không cần cài thêm gì.
+   - Bấm đúp QuanLyQuan.exe. Một cửa sổ đen hiện ra (đừng tắt – tắt cửa sổ này là tắt phần mềm)
+     và trình duyệt tự mở trang http://localhost:5000
+   - Lần đầu, Windows có thể hỏi "Windows Defender Firewall ... Allow access?" → bấm Allow (Cho phép)
+     để điện thoại khách trong quán vào được.
+   - Nếu Windows báo "Windows protected your PC" (SmartScreen): bấm "More info" → "Run anyway".
+   - Dữ liệu lưu trong thư mục "data" cạnh file .exe. Sao lưu = chép thư mục data.
+
+2. ĐĂNG NHẬP (mã PIN mẫu – hãy đổi trong mục Nhân viên)
+   - Chủ quán ............ 1234 (toàn quyền)
+   - Quản lý (Minh) ...... 2222 (duyệt huỷ món, giảm giá, sửa thực đơn, xem báo cáo)
+   - Thu ngân (Lan) ...... 1111 (gọi món, thanh toán)
+   - Phục vụ (Phúc) ...... 3333 (chỉ gọi món)
+   Màn đăng nhập cũng dùng để CHẤM CÔNG: nhập PIN rồi bấm "Vào ca" / "Ra ca".
+
+3. KHÁCH ORDER BẰNG ĐIỆN THOẠI (không cần cài app)
+   - Cài đặt quán → Khu vực & bàn → "In mã QR tất cả bàn" → dán mã lên từng bàn.
+   - Điện thoại khách phải bắt cùng Wi-Fi với máy quầy.
+   - Order mới hiện ở cột "Order từ điện thoại" trên Sơ đồ bàn (có tiếng chuông) → bấm Xác nhận để in phiếu bếp.
+   - Nên đặt IP tĩnh cho máy quầy trong router để mã QR in ra dùng lâu dài
+     (hoặc ghi địa chỉ cố định ở Cài đặt quán → Mạng & địa chỉ cho điện thoại).
+
+4. ĐẶT BÀN ONLINE
+   - Mục Đặt bàn → "Link / QR đặt bàn" để lấy đường dẫn cho khách.
+
+5. TRƯỚC KHI DÙNG THẬT
+   - Cài đặt quán: tên, địa chỉ, số điện thoại, tài khoản ngân hàng (để in QR chuyển khoản), VAT, làm tròn.
+   - Thực đơn & giá: sửa món / giá (có thể nhập từ Excel).
+   - Nguyên liệu + Định lượng món: để tự trừ kho, tính giá vốn, dự trù đi chợ.
+   - Sổ chi phí: sửa tiền mặt bằng, điện nước... (số mẫu chỉ để minh hoạ).
+   - Cài đặt quán → "Xoá dữ liệu bán hàng thử" để xoá các hoá đơn đã bấm thử.
+
+6. IN ẤN
+   - Hoá đơn, phiếu bếp, phiếu huỷ in khổ 80mm qua hộp thoại in của Windows.
+     Chọn máy in nhiệt khi hộp thoại in hiện ra. Trình duyệt cần cho phép cửa sổ bật lên (pop-up).
+   - Mẹo Chrome/Edge: thêm --kiosk-printing vào lối tắt trình duyệt để in thẳng không hỏi.
+
+7. MÁY KHÁC TRONG QUÁN (máy tính bảng, điện thoại nhân viên)
+   - Mở trình duyệt, vào địa chỉ hiện trong cửa sổ đen (ví dụ http://192.168.1.10:5000) và đăng nhập bằng PIN.
