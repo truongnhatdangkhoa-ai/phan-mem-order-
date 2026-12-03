@@ -2,13 +2,14 @@ PHẦN MỀM QUẢN LÝ QUÁN CÀ PHÊ / QUÁN ĂN – HƯỚNG DẪN NHANH
 =======================================================
 
 1. CHẠY PHẦN MỀM
-   - Chép thư mục QuanLyQuan vào máy tính quầy (Windows 10/11, 64-bit). Không cần cài thêm gì.
-   - Bấm đúp QuanLyQuan.exe. Một cửa sổ đen hiện ra (đừng tắt – tắt cửa sổ này là tắt phần mềm)
-     và trình duyệt tự mở trang http://localhost:5000
-   - Lần đầu, Windows có thể hỏi "Windows Defender Firewall ... Allow access?" → bấm Allow (Cho phép)
-     để điện thoại khách trong quán vào được.
+   - Chép QuanLyQuan.exe vào một thư mục cố định trên máy quầy, ví dụ C:\QuanLyQuan\ (Windows 10/11, 64-bit).
+     Không cần cài thêm gì.
+   - Bấm đúp QuanLyQuan.exe → cửa sổ đăng nhập hiện ra.
    - Nếu Windows báo "Windows protected your PC" (SmartScreen): bấm "More info" → "Run anyway".
-   - Dữ liệu lưu trong thư mục "data" cạnh file .exe. Sao lưu = chép thư mục data.
+   - Lần đầu, Windows có thể hỏi "Windows Defender Firewall ... Allow access?" → bấm Allow (Cho phép)
+     để điện thoại khách trong quán vào được trang gọi món.
+   - Dữ liệu lưu trong thư mục "data" cạnh file .exe (quan.db). Sao lưu = chép thư mục data.
+     Phần mềm tự sao lưu mỗi ngày vào data\backups.
 
 2. ĐĂNG NHẬP (mã PIN mẫu – hãy đổi trong mục Nhân viên)
    - Chủ quán ............ 1234 (toàn quyền)
@@ -17,27 +18,24 @@ PHẦN MỀM QUẢN LÝ QUÁN CÀ PHÊ / QUÁN ĂN – HƯỚNG DẪN NHANH
    - Phục vụ (Phúc) ...... 3333 (chỉ gọi món)
    Màn đăng nhập cũng dùng để CHẤM CÔNG: nhập PIN rồi bấm "Vào ca" / "Ra ca".
 
-3. KHÁCH ORDER BẰNG ĐIỆN THOẠI (không cần cài app)
-   - Cài đặt quán → Khu vực & bàn → "In mã QR tất cả bàn" → dán mã lên từng bàn.
-   - Điện thoại khách phải bắt cùng Wi-Fi với máy quầy.
-   - Order mới hiện ở cột "Order từ điện thoại" trên Sơ đồ bàn (có tiếng chuông) → bấm Xác nhận để in phiếu bếp.
-   - Nên đặt IP tĩnh cho máy quầy trong router để mã QR in ra dùng lâu dài
-     (hoặc ghi địa chỉ cố định ở Cài đặt quán → Mạng & địa chỉ cho điện thoại).
+3. MÁY IN
+   - Cài driver máy in nhiệt 80mm trên Windows như bình thường.
+   - Cài đặt quán → Máy in: chọn máy in hoá đơn, máy in phiếu bếp, máy in phiếu pha chế → "In thử".
+   - Gửi bếp là tự in phiếu bếp / pha chế; thanh toán là tự in hoá đơn (có mã QR chuyển khoản nếu đã cài ngân hàng).
+   - Bật "Xem trước khi in" nếu muốn xem phiếu trước.
 
-4. ĐẶT BÀN ONLINE
+4. KHÁCH ORDER BẰNG ĐIỆN THOẠI (không cần cài app)
+   - Cài đặt quán → "In mã QR tất cả bàn" (giấy A4) → dán mã lên từng bàn.
+   - Điện thoại khách phải bắt cùng Wi-Fi với máy quầy.
+   - Order mới hiện ở cột "Order từ điện thoại" trên Sơ đồ bàn (có tiếng báo) → bấm Xác nhận để in phiếu bếp.
+   - Nên đặt IP tĩnh cho máy quầy trong router để mã QR in ra dùng lâu dài.
+
+5. ĐẶT BÀN ONLINE
    - Mục Đặt bàn → "Link / QR đặt bàn" để lấy đường dẫn cho khách.
 
-5. TRƯỚC KHI DÙNG THẬT
-   - Cài đặt quán: tên, địa chỉ, số điện thoại, tài khoản ngân hàng (để in QR chuyển khoản), VAT, làm tròn.
+6. TRƯỚC KHI DÙNG THẬT
+   - Cài đặt quán: tên, địa chỉ, số điện thoại, tài khoản ngân hàng (VietQR), VAT, làm tròn, máy in.
    - Thực đơn & giá: sửa món / giá (có thể nhập từ Excel).
    - Nguyên liệu + Định lượng món: để tự trừ kho, tính giá vốn, dự trù đi chợ.
    - Sổ chi phí: sửa tiền mặt bằng, điện nước... (số mẫu chỉ để minh hoạ).
    - Cài đặt quán → "Xoá dữ liệu bán hàng thử" để xoá các hoá đơn đã bấm thử.
-
-6. IN ẤN
-   - Hoá đơn, phiếu bếp, phiếu huỷ in khổ 80mm qua hộp thoại in của Windows.
-     Chọn máy in nhiệt khi hộp thoại in hiện ra. Trình duyệt cần cho phép cửa sổ bật lên (pop-up).
-   - Mẹo Chrome/Edge: thêm --kiosk-printing vào lối tắt trình duyệt để in thẳng không hỏi.
-
-7. MÁY KHÁC TRONG QUÁN (máy tính bảng, điện thoại nhân viên)
-   - Mở trình duyệt, vào địa chỉ hiện trong cửa sổ đen (ví dụ http://192.168.1.10:5000) và đăng nhập bằng PIN.

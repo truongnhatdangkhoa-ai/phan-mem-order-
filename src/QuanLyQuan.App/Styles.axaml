@@ -1,0 +1,86 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Màu: nền #F4F3EF · chữ #1C1B19 · xanh #1E6B52 · cam #C2410C · đỏ #9A3412 -->
+  <Style Selector="Window">
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Background" Value="#F4F3EF"/>
+    <Setter Property="Foreground" Value="#1C1B19"/>
+  </Style>
+  <Style Selector="TextBlock"><Setter Property="Foreground" Value="#1C1B19"/></Style>
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="16"/>
+  </Style>
+  <Style Selector="Border.flush"><Setter Property="Padding" Value="0"/></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="TextBlock.section"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#5C5A54"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="TextBlock.label"><Setter Property="Foreground" Value="#3A3934"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.kpi"><Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="TextBlock.red"><Setter Property="Foreground" Value="#9A3412"/></Style>
+  <Style Selector="TextBlock.green"><Setter Property="Foreground" Value="#154D3B"/></Style>
+
+  <Style Selector="Button">
+    <Setter Property="MinHeight" Value="38"/>
+    <Setter Property="Padding" Value="14,6"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="BorderBrush" Value="#D6D3CA"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Button.primary"><Setter Property="Background" Value="#1E6B52"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#1E6B52"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#154D3B"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.dark"><Setter Property="Background" Value="#1C1B19"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Button.dark:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#3A3934"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.outline"><Setter Property="BorderBrush" Value="#1C1B19"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Button.danger"><Setter Property="BorderBrush" Value="#9A3412"/><Setter Property="Foreground" Value="#9A3412"/></Style>
+  <Style Selector="Button.dangerfill"><Setter Property="Background" Value="#9A3412"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="Button.dangerfill:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#7C2D12"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.big"><Setter Property="MinHeight" Value="50"/><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="Button.small"><Setter Property="MinHeight" Value="30"/><Setter Property="Padding" Value="10,3"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="Button.ghost"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+
+  <Style Selector="ToggleButton">
+    <Setter Property="MinHeight" Value="38"/>
+    <Setter Property="Padding" Value="14,6"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="BorderBrush" Value="#D6D3CA"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+    <Setter Property="Background" Value="#E7F1EC"/><Setter Property="BorderBrush" Value="#1E6B52"/><Setter Property="BorderThickness" Value="2"/><Setter Property="Foreground" Value="#154D3B"/>
+  </Style>
+  <Style Selector="ToggleButton.pill"><Setter Property="CornerRadius" Value="20"/></Style>
+  <Style Selector="ToggleButton.pill:checked /template/ ContentPresenter"><Setter Property="Background" Value="#1C1B19"/><Setter Property="BorderBrush" Value="#1C1B19"/><Setter Property="Foreground" Value="White"/></Style>
+
+  <!-- Thanh menu trái -->
+  <Style Selector="Border.nav"><Setter Property="Background" Value="#1C1B19"/></Style>
+  <Style Selector="Button.navitem">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#EDEBE5"/><Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="MinHeight" Value="40"/><Setter Property="FontSize" Value="15"/>
+  </Style>
+  <Style Selector="Button.navitem:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#2C2B28"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.navitem.sub"><Setter Property="Padding" Value="30,6,14,6"/><Setter Property="FontSize" Value="14"/></Style>
+  <Style Selector="Button.navitem.on"><Setter Property="Background" Value="#1E6B52"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Button.navitem.on:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#1E6B52"/></Style>
+
+  <Style Selector="TextBox"><Setter Property="MinHeight" Value="38"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="CornerRadius" Value="8"/></Style>
+  <Style Selector="ComboBox"><Setter Property="MinHeight" Value="38"/><Setter Property="CornerRadius" Value="8"/></Style>
+  <Style Selector="DataGrid">
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+    <Setter Property="HorizontalGridLinesBrush" Value="#F0EEE8"/>
+    <Setter Property="RowHeight" Value="40"/>
+    <Setter Property="CanUserResizeColumns" Value="True"/>
+    <Setter Property="IsReadOnly" Value="True"/>
+    <Setter Property="SelectionMode" Value="Single"/>
+  </Style>
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="Background" Value="#FAFAF7"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#5C5A54"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+</Styles>

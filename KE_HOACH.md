@@ -2,21 +2,22 @@
 
 Bản mẫu giao diện (20 màn hình) đã được duyệt trước khi viết code. Tài liệu này mô tả cách xây dựng.
 
-## 1. Kiến trúc
+## 1. Kiến trúc (bản 2 – ứng dụng Windows C#, theo mô hình repo `kholanh-csharp`)
 
 | Thành phần | Lựa chọn | Lý do |
 |---|---|---|
-| Ngôn ngữ / nền tảng | **C# – .NET 8 (ASP.NET Core)** | Theo yêu cầu C#, chạy ổn định trên Windows |
-| Cơ sở dữ liệu | **SQLite** (1 file `data/quan.db`) | Không cần cài SQL Server, sao lưu chỉ là chép 1 file |
-| Giao diện thu ngân & quản trị | Trang web chạy trong trình duyệt (Chrome/Edge) trên máy quầy | Một giao diện dùng chung cho máy quầy, máy tính bảng, điện thoại nhân viên |
-| Khách order / đặt bàn | Trang web trên điện thoại qua Wi-Fi quán, **không cần cài app** | Quét mã QR trên bàn là vào |
-| Đóng gói | **1 file `QuanLyQuan.exe`** (self-contained, không cần cài .NET) | Chép sang máy là chạy |
-| In ấn | In qua hộp thoại in của Windows, mẫu khổ 80mm | Dùng được mọi máy in nhiệt có driver Windows |
-| Mã QR | Tạo ngay trong phần mềm (thư viện QRCoder), không cần Internet | QR bàn + QR chuyển khoản VietQR có sẵn số tiền |
-| Excel | ClosedXML | Xuất báo cáo, nhập thực đơn từ file .xlsx |
+| Ngôn ngữ / nền tảng | **C# – .NET 8** | Theo yêu cầu C# |
+| Giao diện thu ngân & quản trị | **Ứng dụng Windows Avalonia** (cửa sổ, nút, bảng, hộp thoại – viết bằng code) | App thật trên máy quầy, không mở trình duyệt |
+| Cơ sở dữ liệu | **SQLite** (`data/quan.db`), EF Core, tự thêm cột khi nâng cấp | Không cần cài SQL Server, sao lưu = chép 1 file |
+| Khách order / đặt bàn | Máy chủ nhỏ chạy NGẦM trong app (ASP.NET Core) phục vụ trang web cho điện thoại khách | Khách không phải cài app, chỉ quét QR |
+| In | In thẳng ra máy in Windows (System.Drawing.Printing), khổ 80mm; máy in hoá đơn / bếp / pha chế riêng | Dùng được mọi máy in nhiệt có driver Windows |
+| Mã QR | QRCoder, VietQR (chuẩn NAPAS) tự điền số tiền | Không cần Internet |
+| Excel | ClosedXML | Xuất báo cáo, nhập thực đơn |
+| Đóng gói | **1 file `QuanLyQuan.exe`** self-contained | Chép sang máy là chạy |
+| Kiểm thử | xUnit (lõi + máy chủ điện thoại), công cụ chụp màn hình headless, tự kiểm `--tu-kiem` trên Windows (GitHub Actions) | Mỗi lần sửa đều kiểm tra lại |
 
-Cách chạy: mở `QuanLyQuan.exe` → phần mềm chạy máy chủ nội bộ ở cổng 5000 và tự mở trình duyệt.
-Điện thoại khách bắt cùng Wi-Fi, quét QR → mở `http://<IP máy quầy>:5000/m/<mã bàn>`.
+Dự án: `src/QuanLyQuan.Core` (lõi), `src/QuanLyQuan.Server` (trang điện thoại), `src/QuanLyQuan.App` (app Windows),
+`tests/QuanLyQuan.Tests`, `tools/Screenshots`.
 
 ## 2. Dữ liệu chính
 
@@ -63,8 +64,7 @@ Cách chạy: mở `QuanLyQuan.exe` → phần mềm chạy máy chủ nội b�
 4. Kiểm thử tự động (xUnit gọi API thật + chạy trình duyệt tự động bấm qua các luồng chính).
 5. Đóng gói `QuanLyQuan.exe` cho Windows 64-bit, viết hướng dẫn sử dụng.
 
-## 6. Giới hạn của bản đầu
+## 6. Giới hạn
 
-- In bằng hộp thoại in của Windows (chưa in thẳng ESC/POS không hỏi).
 - Nhắn tin xác nhận đặt bàn: phần mềm soạn sẵn nội dung để sao chép gửi Zalo/SMS (chưa tích hợp dịch vụ gửi tự động có phí).
 - Chạy trong mạng nội bộ của quán; muốn khách đặt bàn từ ngoài Internet cần thêm tên miền / mở cổng.

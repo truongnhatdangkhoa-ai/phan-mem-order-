@@ -1,0 +1,73 @@
+name: Build QuanLyQuan.exe
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Kiểm thử lõi + máy chủ điện thoại
+        run: dotnet test tests/QuanLyQuan.Tests -c Release
+      - name: Mở thử mọi màn hình (không cần màn hình thật) và chụp ảnh
+        run: dotnet run -c Release --project tools/Screenshots -- anh-chup
+      - name: Đóng gói Windows (1 file .exe, không cần cài .NET)
+        run: |
+          dotnet publish src/QuanLyQuan.App -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuanLyQuan-win-x64
+          retention-days: 7
+          path: publish/QuanLyQuan.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anh-chup-man-hinh
+          retention-days: 7
+          path: anh-chup
+
+  tu-kiem-windows:
+    # Chạy thật file .exe trên Windows: mở dữ liệu, máy chủ điện thoại, bán hàng, in ra PDF.
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: QuanLyQuan-win-x64
+      - name: Tự kiểm QuanLyQuan.exe --tu-kiem
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\QuanLyQuan.exe -ArgumentList '--tu-kiem' -Wait -PassThru
+          Get-Content .\tu-kiem.log
+          if ($p.ExitCode -ne 0) { throw "Tự kiểm lỗi: $($p.ExitCode)" }
+
+  phat-hanh:
+    needs: [build, tu-kiem-windows]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: QuanLyQuan-win-x64
+      - name: Tạo bản phát hành
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ban-${{ github.run_number }}
+          name: QuanLyQuan bản ${{ github.run_number }} (${{ github.ref_name }})
+          body: |
+            Tải **QuanLyQuan.exe** bên dưới → chép vào một thư mục (ví dụ C:\QuanLyQuan) → bấm đúp để chạy.
+            Không cần cài .NET. Dữ liệu lưu ở thư mục `data` cạnh file .exe. PIN chủ quán mặc định: 1234.
+          files: QuanLyQuan.exe
+          make_latest: true

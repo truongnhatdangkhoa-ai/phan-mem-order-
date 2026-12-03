@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>2.0.0</Version>
+    <Company>Quản Lý Quán</Company>
+    <Product>Quản Lý Quán C#</Product>
+  </PropertyGroup>
+</Project>
